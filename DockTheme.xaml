@@ -1,0 +1,137 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:PebbleDock">
+    <FontFamily x:Key="UIFont">Inter, Microsoft YaHei UI, Segoe UI</FontFamily>
+    <Style x:Key="DockIconFocus" TargetType="Control">
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Control">
+            <Border CornerRadius="10" BorderThickness="2" Margin="2" BorderBrush="{DynamicResource ThemeAccent}"/>
+        </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="local:DockIconButton">
+        <Setter Property="VerticalAlignment" Value="Bottom"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource DockIconFocus}"/>
+        <Setter Property="ToolTipService.Placement" Value="Top"/>
+        <Setter Property="ToolTipService.InitialShowDelay" Value="180"/>
+        <Setter Property="ToolTipService.BetweenShowDelay" Value="500"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="local:DockIconButton">
+            <Grid Background="Transparent">
+                <Grid x:Name="Artwork" Margin="{TemplateBinding Padding}" RenderTransformOrigin="0.5,1"
+                      HorizontalAlignment="Center" VerticalAlignment="Bottom" IsHitTestVisible="False">
+                    <ContentPresenter x:Name="Icon"/>
+                    <Rectangle x:Name="Shade" Fill="#66000000" Visibility="Collapsed">
+                        <Rectangle.OpacityMask><VisualBrush Visual="{Binding ElementName=Icon}"/></Rectangle.OpacityMask>
+                    </Rectangle>
+                </Grid>
+            </Grid>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsPressed" Value="True"><Setter TargetName="Shade" Property="Visibility" Value="Visible"/></Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ToolTip">
+        <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+        <Setter Property="FontFamily" Value="{StaticResource UIFont}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="MaxWidth" Value="360"/>
+        <Setter Property="HasDropShadow" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToolTip">
+                    <StackPanel>
+                        <Border Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}"
+                                BorderThickness="1" CornerRadius="8" Padding="10,4">
+                            <ContentPresenter/>
+                        </Border>
+                        <Path HorizontalAlignment="Center" Margin="0,-1,0,0" Data="M0,0 L5,5 L10,0 Z"
+                              Fill="{DynamicResource ThemeSurface}"/>
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="DockButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="ToolTipService.Placement" Value="Top"/>
+        <Setter Property="ToolTipService.VerticalOffset" Value="-5"/>
+        <Setter Property="ToolTipService.InitialShowDelay" Value="300"/>
+        <Setter Property="ToolTipService.BetweenShowDelay" Value="300"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <Border x:Name="Tile" Margin="2,5" CornerRadius="12" Background="Transparent" BorderThickness="1" BorderBrush="Transparent"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Tile" Property="Background" Value="{DynamicResource ThemeHover}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Tile" Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Tile" Property="Background" Value="{DynamicResource ThemePressed}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="ContextMenu">
+        <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+        <Setter Property="FontFamily" Value="{StaticResource UIFont}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="HasDropShadow" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContextMenu">
+                    <Border Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="12"
+                            MinWidth="188" Padding="5" Margin="3">
+                        <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="MenuItem">
+        <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+        <Setter Property="FontFamily" Value="{StaticResource UIFont}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuItem">
+                    <Border x:Name="Row" CornerRadius="7" Background="Transparent" Padding="10,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="24"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <ContentPresenter ContentSource="Icon" VerticalAlignment="Center"/>
+                            <ContentPresenter Grid.Column="1" ContentSource="Header" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="Row" Property="Background" Value="{DynamicResource ThemeHover}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator">
+        <Setter Property="Template">
+            <Setter.Value><ControlTemplate TargetType="Separator"><Border Height="1" Background="{DynamicResource ThemeLine}" Margin="9,4"/></ControlTemplate></Setter.Value>
+        </Setter>
+    </Style>
+    <DrawingImage x:Key="FallbackIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#657993" Geometry="M9,1 H31 Q39,1 39,9 V31 Q39,39 31,39 H9 Q1,39 1,31 V9 Q1,1 9,1Z"/>
+                <GeometryDrawing Brush="#E8F1FB" Geometry="M10,10 H18 V18 H10Z M22,10 H30 V18 H22Z M10,22 H18 V30 H10Z M22,22 H30 V30 H22Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+</ResourceDictionary>
